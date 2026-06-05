@@ -1,0 +1,5 @@
+Pillow>=11.0
+qrcode[pil]>=8.0
+rembg[gpu]>=2.0.67
+onnxruntime-gpu[cuda,cudnn]>=1.26
+pywebview>=6.0

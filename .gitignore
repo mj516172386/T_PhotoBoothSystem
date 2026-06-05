@@ -1,0 +1,42 @@
+﻿# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]undles/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Uu]nity/Assets/StreamingAssets/PhotoKiosk/_internal/
+/[Uu]nity/Assets/StreamingAssets/PhotoKiosk/models/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+/dist/
+/build/
+/build-release/
+/output/
+/releases/
+/release-app/
+/models/
+*.spec.bak
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+*.suo
+*.user
+*.userprefs
+.vs/
+.vscode/
+
+# Unity generated
+*.csproj
+*.sln
+*.sln.DotSettings
+*.sln.DotSettings.user

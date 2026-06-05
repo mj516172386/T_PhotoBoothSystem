@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>时光印记</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section class="screen active" data-screen="home">
+        <video class="standby-video" autoplay muted loop playsinline src="/ui/待机页背景.mp4"></video>
+        <button class="image-button home-start" data-action="goto-select" aria-label="去留影">
+          <img src="/ui/01待机页/去留影.png" alt="去留影" />
+        </button>
+      </section>
+
+      <section class="screen parchment" data-screen="select">
+        <h1>选择您想要的留影背景</h1>
+        <div class="postcard">
+          <img class="cover-image" id="cover-image" alt="留影背景" />
+          <img class="postcard-frame" src="/ui/02选择背景/相框.png" alt="" />
+          <img class="title-sticker" src="/ui/02选择背景/标题贴纸.png" alt="" />
+          <button class="message-trigger" data-action="open-note">点击此处留言</button>
+        </div>
+        <button class="image-button pager previous" data-action="previous-cover" aria-label="上一页">
+          <img src="/ui/02选择背景/上一页.png" alt="上一页" />
+        </button>
+        <button class="image-button pager next" data-action="next-cover" aria-label="下一页">
+          <img src="/ui/02选择背景/下一页.png" alt="下一页" />
+        </button>
+        <button class="image-button bottom left" data-action="goto-home"><img src="/ui/02选择背景/返回.png" alt="返回" /></button>
+        <button class="image-button bottom right" data-action="goto-camera"><img src="/ui/02选择背景/下一步.png" alt="下一步" /></button>
+      </section>
+
+      <section class="screen parchment camera-screen" data-screen="camera">
+        <h1 id="camera-title">按下开始拍照后开始倒计时，您有5秒的准备时间</h1>
+        <div class="camera-stage">
+          <video id="camera-video" autoplay muted playsinline></video>
+          <canvas id="camera-canvas"></canvas>
+          <div id="camera-placeholder">摄像头画面将在这里显示</div>
+          <div id="countdown"></div>
+        </div>
+        <button class="image-button bottom left" data-action="goto-select"><img src="/ui/04拍照/返回.png" alt="返回" /></button>
+        <button class="image-button bottom right" id="camera-primary" data-action="start-capture"><img src="/ui/04拍照/开始拍照.png" alt="开始拍照" /></button>
+        <button class="text-button camera-submit hidden" id="camera-submit" data-action="submit-photo">提交照片</button>
+      </section>
+
+      <section class="screen parchment processing-screen" data-screen="processing">
+        <div class="processing-card">
+          <div class="spinner"></div>
+          <h1>正在精细处理您的照片</h1>
+          <p>本地 GPU 正在识别人像边缘并完成合成，请稍候</p>
+        </div>
+      </section>
+
+      <section class="screen parchment" data-screen="result">
+        <h1>您已完成留影</h1>
+        <div class="result-frame"><img id="result-image" alt="合成留影" /></div>
+        <button class="image-button bottom left" data-action="restart"><img src="/ui/05扫码带走/重新留影.png" alt="重新留影" /></button>
+        <button class="image-button bottom right" data-action="goto-qr"><img src="/ui/05扫码带走/扫码带走.png" alt="扫码带走" /></button>
+      </section>
+
+      <section class="screen parchment" data-screen="qr">
+        <h1>请扫码带走您的照片</h1>
+        <div class="qr-card"><img id="qr-image" alt="照片二维码" /></div>
+        <p class="qr-tip">手机扫码即可打开并保存照片</p>
+        <button class="image-button bottom left" data-action="goto-home"><img src="/ui/05扫码带走/返回首页.png" alt="返回首页" /></button>
+        <button class="image-button bottom right" data-action="restart"><img src="/ui/05扫码带走/重新留影.png" alt="重新留影" /></button>
+      </section>
+
+      <div class="modal hidden" id="note-modal">
+        <div class="modal-backdrop"></div>
+        <div class="note-panel">
+          <button class="close-note" data-action="close-note"><img src="/ui/03留言弹窗/叉.png" alt="关闭" /></button>
+          <h2>用一句话说出你的心声</h2>
+          <canvas id="note-canvas" width="1660" height="330"></canvas>
+          <div class="note-actions">
+            <button class="image-button" data-action="clear-note"><img src="/ui/03留言弹窗/重写.png" alt="重写留言" /></button>
+            <button class="image-button" data-action="save-note"><img src="/ui/03留言弹窗/提交.png" alt="提交留言" /></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast hidden" id="toast"></div>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
