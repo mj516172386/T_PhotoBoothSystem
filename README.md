@@ -77,3 +77,8 @@ build-exe.bat
 
 本项目使用 **birefnet-portrait**（928MB ONNX格式），由rembg首次运行时自动下载。
 模型存放路径由环境变量 `U2NET_HOME` 控制，默认为 `models/` 目录。
+
+模型下载看这里：
+通过网盘分享的文件：birefnet-portrait模型.zip
+链接: https://pan.baidu.com/s/1pORDi7oM2Ib79MEKg3bb5Q 提取码: 6666 
+--来自百度网盘超级会员v7的分享
